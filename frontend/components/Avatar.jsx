@@ -78,7 +78,7 @@ const Avatar = ({ USERNAME, isLaptop }) => {
         isSameUser && 'cursor-pointer'
       } relative rounded-full border-dashed ${
         !avatar && 'border-2'
-      } bg-[#f7f7f7]`}>
+      } bg-[#f7f7f7] dark:bg-[#2a2a2a] dark:border-gray-600`}>
       <div className="w-full h-full flex items-center group justify-center absolute top-0 left-0">
         {avatar && (
           <Image
@@ -96,7 +96,7 @@ const Avatar = ({ USERNAME, isLaptop }) => {
         {!avatar && (
           <div className="flex flex-col items-center">
             <BiUpArrowCircle className="text-[3rem] text-[#dedede]" />
-            <h1 className="text-[#6c6c6c]">Add Avatar</h1>
+            <h1 className="text-[#6c6c6c] dark:text-gray-400">Add Avatar</h1>
           </div>
         )}
         <button

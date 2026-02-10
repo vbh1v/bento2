@@ -45,7 +45,7 @@ passport.use(
       } finally {
         // Clean up the temporary name storage
         if (signupName) {
-          temporaryNameStorage.delete(sessionId);
+          delete req.session.signupName;
         }
       }
     }

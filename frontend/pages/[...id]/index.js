@@ -374,7 +374,7 @@ export default function Home({ data }) {
         ...linkObj,
       });
 
-      dispatch(profileActions.addItem([res.data.addedObject]));
+      dispatch(profileActions.addItem(res.data.addedObject));
       toast.success('Link added successfully.');
       setIsUrlOpen(false);
     } else {
@@ -388,11 +388,7 @@ export default function Home({ data }) {
         height: 1,
       });
 
-      dispatch(
-        profileActions.addItem({
-          ...res.data.addedObject,
-        })
-      );
+      dispatch(profileActions.addItem(res.data.addedObject));
       toast.success('Link added successfully.');
     }
 
@@ -475,7 +471,7 @@ export default function Home({ data }) {
   };
 
   return (
-    <>
+    <div className={theme === 'dark' ? 'dark' : ''}>
       <Head>
         <title>{`${name}`}</title>
         <link rel="icon" href={avatar} />
@@ -501,7 +497,7 @@ export default function Home({ data }) {
         />
       </Head>
       <main
-        className={`${inter.className} ${theme === 'dark' ? 'dark' : ''} overflow-x-hidden flex justify-center min-h-screen dark:bg-[#1a1a1a] ${
+        className={`${inter.className} overflow-x-hidden flex justify-center min-h-screen dark:bg-[#1a1a1a] ${
           isLaptop && 'xl:justify-normal'
         }`}>
         <Toaster />
@@ -526,12 +522,12 @@ export default function Home({ data }) {
                     isSameUser={isSameUser}
                   />
                   <div
-                    className={`flex h-fit  rounded-lg mt-2 border shadow-sm  items-center justify-center ${
+                    className={`flex h-fit  rounded-lg mt-2 border dark:border-gray-600 shadow-sm  items-center justify-center ${
                       isLaptop && 'xl:hidden'
                     }`}>
                     <button
                       onClick={copyUrlToClipboard}
-                      className="text-[0.87rem] transition-all duration-200 font-bold w-full py-2 px-[10px] hover:bg-[#FBFBFB]">
+                      className="text-[0.87rem] transition-all duration-200 font-bold w-full py-2 px-[10px] hover:bg-[#FBFBFB] dark:text-white dark:hover:bg-[#333]">
                       Share my Bento
                     </button>
                   </div>
@@ -739,7 +735,7 @@ export default function Home({ data }) {
                 </div>
                 {/* Add Link */}
                 {isUrlOpen && (
-                  <div className="h-10 w-[16rem] bg-white border absolute bottom-[3rem] shadow-lg rounded-lg left-[-4rem] cursor-text  ">
+                  <div className="h-10 w-[16rem] bg-white dark:bg-[#2a2a2a] border dark:border-gray-700 absolute bottom-[3rem] shadow-lg rounded-lg left-[-4rem] cursor-text  ">
                     <div className="h-full w-full flex gap-2 items-center px-1 group">
                       <input
                         onPaste={handelOnPaste}
@@ -747,7 +743,7 @@ export default function Home({ data }) {
                         value={url}
                         onChange={(e) => setUrl(e.target.value)}
                         placeholder="Enter link"
-                        className="w-full h-full bg-transparent px-1 py-1 text-black focus:outline-none "
+                        className="w-full h-full bg-transparent px-1 py-1 text-black dark:text-white focus:outline-none "
                       />
                       {url.length > 0 ? (
                         <button
@@ -924,13 +920,13 @@ export default function Home({ data }) {
         {isSuggestionsOpen && isSameUser && (
           <div
             onClick={removeSuggestion}
-            className="fixed right-5 bottom-[5rem] shadow-lg flex gap-2 items-center rounded-lg bg-white border p-2 text-[14px] font-bold cursor-pointer">
+            className="fixed right-5 bottom-[5rem] shadow-lg flex gap-2 items-center rounded-lg bg-white dark:bg-[#2a2a2a] border dark:border-gray-600 p-2 text-[14px] font-bold cursor-pointer dark:text-white">
             <MdOutlineDelete className="ml-2 cursor-pointer text-xl" />
             Remove suggestions
           </div>
         )}
       </main>
-    </>
+    </div>
   );
 }
 

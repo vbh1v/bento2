@@ -48,7 +48,7 @@ const register = async (req, res) => {
 
     console.log('User registered successfully:', newUser._id);
 
-    res.status(201).json({ message: 'User registered successfully', token });
+    res.status(201).json({ message: 'User registered successfully', token, username: newUser.username });
   } catch (error) {
     console.error('Registration error:', error.message);
     res.status(500).json({ message: 'Server error' });
